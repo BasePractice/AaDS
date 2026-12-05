@@ -279,3 +279,28 @@
 - Изменён только модуль `07-graphs` и проектная документация; зависимости,
   общие интерфейсы поиска, `Counter` и презентации не менялись.
   Слияние и публикация остаются координатору.
+
+
+## 2026-12-05 · AADS-28 · Java-практика клеточных автоматов
+
+В 16-mazes-life добавлен пакет cells: ElementaryAutomaton (правила 0–255 на кольце),
+ParityAutomaton (четыре соседа, чётность), LangtonAnt (разрежённое поле), LifePatterns
+и единый CLI CellsDemo. Существующие GoL/BytesMatrix и лабиринты не изменены,
+зависимости не добавлены. Каталог Life: block, beehive, blinker, pulsar, glider,
+lwss, gosper-gun, eater, tromino; eater-glider — сцена поглощения. README содержит
+команды, координаты, границы поля и ожидаемые результаты; export-lecture-frames.py
+воспроизводит JSON только вызовами Java (без второго вычислителя правил).
+
+Проверено JDK17: JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
+mvn -o -B -Daether.syncContext.named.factory=noop -pl 16-mazes-life -am verify —
+BUILD SUCCESS, 72 теста, 0 ошибок/падений/пропусков, Checkstyle 0, PMD прошёл.
+Новых тестов 25. Таблицы 30/90/110, синхронные поколения 90, границы кольца/тора,
+точные первые шаги муравья, периоды/сдвиги Life, население ружья, поглощение и
+копии тримино проверены. Направление выбранной LWSS — вправо (+2 столбца за 4 шага).
+Для пустого поля муравья тест наблюдает пять циклов шоссе после 11000 шагов;
+обобщения на любое поле и бесконечное будущее не делаются.
+
+Экспорт для AADS-27: /private/tmp/aads28-lecture-frames.json; лог verify:
+/private/tmp/aads28-verify.log. Все 8 исходных Life-паттернов побайтно по клеткам
+сверены с Statecraft C. Координатор независимо сверил основные свойства sparse-моделью.
+PPTX/Statecraft/main не менялись; make check и стенд не использовались.
