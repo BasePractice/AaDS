@@ -44,18 +44,14 @@ java -cp 16-mazes-life/target/classes ru.mifi.practice.vol14.cells.CellsDemo lif
 java -cp 16-mazes-life/target/classes ru.mifi.practice.vol14.cells.CellsDemo life eater-glider 40
 java -cp 16-mazes-life/target/classes ru.mifi.practice.vol14.cells.CellsDemo parity tromino 4
 java -cp 16-mazes-life/target/classes ru.mifi.practice.vol14.cells.CellsDemo ant 11000
-python3 16-mazes-life/export-lecture-frames.py /tmp/cells-lecture-frames.json
 ```
 
 `verify` включает тесты, Checkstyle и PMD текущей сборки. Для автономной работы с
 заранее прогретым Maven можно добавить `-o -B -Daether.syncContext.named.factory=noop`.
-Экспортёр использует `JAVA_HOME/bin/java`, если переменная задана, иначе `java` из PATH.
-Он запускает именно Java-реализации: правил автоматов на Python в нём нет.
 
 CLI ничего не записывает сам. Для сохранения снимков перенаправьте stdout в файл.
 Для `rule/life/parity` выводятся начальное состояние `FRAME 0` и все поколения до
 указанного включительно. `ant N` выводит только снимок после ровно N шагов.
-Экспортёр выбирает нужные лекции поколения и записывает JSON с живыми координатами.
 
 ### Как читать кадры
 
