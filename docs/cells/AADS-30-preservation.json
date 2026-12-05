@@ -1,0 +1,10 @@
+{
+  "task": "AADS-30",
+  "unchanged_content_slides_except_toc_and_rebuilt_pt": 1483,
+  "all_global_footers": 1485,
+  "all_block_steps": 79,
+  "all_programming_time": 64,
+  "no_unexpected_changed_parts": true,
+  "java_slide_absent": true,
+  "passed": true
+}
