@@ -1,17 +1,20 @@
 package ru.mifi.practice.vol14.mazes.implementation.finder;
 
 import ru.mifi.practice.vol14.mazes.Maze;
+import ru.mifi.practice.commons.Counter;
 
 import java.awt.Color;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
+import java.util.Objects;
 
 //DFS
 /** Поиск пути в лабиринте обходом в глубину — находит любой путь, не обязательно кратчайший. */
 public final class DfsFinder implements Maze.Finder {
     private static final Color PATH_COLOR = Color.BLUE;
+    private final Counter counter;
     private final Maze.Representation repr;
     private final Color pathColor;
 
@@ -24,8 +27,13 @@ public final class DfsFinder implements Maze.Finder {
     }
 
     public DfsFinder(Maze.Representation repr, Color pathColor) {
+        this(repr, pathColor, Counter.create());
+    }
+
+    public DfsFinder(Maze.Representation repr, Color pathColor, Counter counter) {
         this.repr = repr;
         this.pathColor = pathColor;
+        this.counter = Objects.requireNonNull(counter);
     }
 
     @Override
@@ -43,6 +51,7 @@ public final class DfsFinder implements Maze.Finder {
         Frames frames = new Frames();
         while (!stack.isEmpty()) {
             int[] cell = stack.pop();
+            counter.increment();
             int row = cell[0];
             int col = cell[1];
             if (row == rows - 1 && col == cols - 1) {

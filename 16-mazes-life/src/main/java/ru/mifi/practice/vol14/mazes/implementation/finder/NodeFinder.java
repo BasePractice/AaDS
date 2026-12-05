@@ -1,6 +1,7 @@
 package ru.mifi.practice.vol14.mazes.implementation.finder;
 
 import ru.mifi.practice.vol14.mazes.Maze;
+import ru.mifi.practice.commons.Counter;
 
 import java.awt.Color;
 import java.util.ArrayDeque;
@@ -8,10 +9,19 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
+import java.util.Objects;
 
 /** Поиск кратчайшего пути в лабиринте обходом в ширину. */
-public record NodeFinder(Maze.Representation repr, Color pathColor) implements Maze.Finder {
+public record NodeFinder(Maze.Representation repr, Color pathColor, Counter counter) implements Maze.Finder {
     private static final Color PATH_COLOR = Color.BLUE;
+
+    public NodeFinder {
+        Objects.requireNonNull(counter);
+    }
+
+    public NodeFinder(Maze.Representation repr, Color pathColor) {
+        this(repr, pathColor, Counter.create());
+    }
 
     public NodeFinder() {
         this(null);
@@ -27,6 +37,7 @@ public record NodeFinder(Maze.Representation repr, Color pathColor) implements M
         Frames frames = new Frames();
         while (!bfs.queue().isEmpty()) {
             int[] cell = bfs.queue().poll();
+            counter.increment();
             int row = cell[0];
             int col = cell[1];
             if (row == maze.rows() - 1 && col == maze.cols() - 1) {

@@ -1,16 +1,31 @@
 package ru.mifi.practice.vol14.mazes.implementation.generator;
 
 import ru.mifi.practice.vol14.mazes.Maze;
+import ru.mifi.practice.commons.Counter;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
+import java.util.Objects;
+import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 //DFS
 /** Генерация лабиринта обходом в глубину со сносом стен. */
 public final class NodeGenerator implements Maze.Generator {
+    private final Random random;
+    private final Counter counter;
+
+    public NodeGenerator() {
+        this(ThreadLocalRandom.current(), Counter.create());
+    }
+
+    public NodeGenerator(Random random, Counter counter) {
+        this.random = Objects.requireNonNull(random);
+        this.counter = Objects.requireNonNull(counter);
+    }
+
 
     @Override
     public Maze.Grid generate(int rows, int cols) {
@@ -29,23 +44,35 @@ public final class NodeGenerator implements Maze.Generator {
             int r = cur[0];
             int c = cur[1];
             List<int[]> neighbors = new ArrayList<>(4);
-            if (r > 0 && !visited[r - 1][c]) {
-                neighbors.add(new int[]{r - 1, c});
+            if (r > 0) {
+                counter.increment();
+                if (!visited[r - 1][c]) {
+                    neighbors.add(new int[]{r - 1, c});
+                }
             }
-            if (r + 1 < rows && !visited[r + 1][c]) {
-                neighbors.add(new int[]{r + 1, c});
+            if (r + 1 < rows) {
+                counter.increment();
+                if (!visited[r + 1][c]) {
+                    neighbors.add(new int[]{r + 1, c});
+                }
             }
-            if (c > 0 && !visited[r][c - 1]) {
-                neighbors.add(new int[]{r, c - 1});
+            if (c > 0) {
+                counter.increment();
+                if (!visited[r][c - 1]) {
+                    neighbors.add(new int[]{r, c - 1});
+                }
             }
-            if (c + 1 < cols && !visited[r][c + 1]) {
-                neighbors.add(new int[]{r, c + 1});
+            if (c + 1 < cols) {
+                counter.increment();
+                if (!visited[r][c + 1]) {
+                    neighbors.add(new int[]{r, c + 1});
+                }
             }
             if (neighbors.isEmpty()) {
                 stack.pop();
                 continue;
             }
-            int index = ThreadLocalRandom.current().nextInt(neighbors.size());
+            int index = random.nextInt(neighbors.size());
             int[] nxt = neighbors.get(index);
             int nr = nxt[0];
             int nc = nxt[1];

@@ -1,14 +1,29 @@
 package ru.mifi.practice.vol14.mazes.implementation.generator;
 
 import ru.mifi.practice.vol14.mazes.Maze;
+import ru.mifi.practice.commons.Counter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 //Prim
 /** Генерация лабиринта алгоритмом Прима через frontier-список рёбер. */
 public final class PrimGenerator implements Maze.Generator {
+    private final Random random;
+    private final Counter counter;
+
+    public PrimGenerator() {
+        this(ThreadLocalRandom.current(), Counter.create());
+    }
+
+    public PrimGenerator(Random random, Counter counter) {
+        this.random = Objects.requireNonNull(random);
+        this.counter = Objects.requireNonNull(counter);
+    }
+
 
     @Override
     public Maze.Grid generate(int rows, int cols) {
@@ -23,8 +38,9 @@ public final class PrimGenerator implements Maze.Generator {
         visited[0][0] = true;
         addEdges(frontier, visited, 0, 0, rows, cols);
         while (!frontier.isEmpty()) {
-            int index = ThreadLocalRandom.current().nextInt(frontier.size());
+            int index = random.nextInt(frontier.size());
             Edge edge = frontier.remove(index);
+            counter.increment();
             int nr = edge.row();
             int nc = edge.col();
             if (visited[nr][nc]) {

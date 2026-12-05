@@ -44,6 +44,15 @@ public interface Maze {
             assert data[0].length == cols;
         }
 
+        /** Независимое поле для повторного запуска другого алгоритма. */
+        public Grid copy() {
+            char[][] copied = new char[rows][];
+            for (int row = 0; row < rows; row++) {
+                copied[row] = data[row].clone();
+            }
+            return new Grid(cols, rows, copied);
+        }
+
         public char data(int row, int col) {
             Objects.checkIndex(row, rows);
             Objects.checkIndex(col, cols);

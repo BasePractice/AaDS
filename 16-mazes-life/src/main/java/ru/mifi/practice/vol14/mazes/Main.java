@@ -22,10 +22,11 @@ public abstract class Main {
 
     public static void main(String[] args) throws IOException {
         for (Maze.Generator generator : generators()) {
+            Maze.Grid original = generator.generate(ROWS, COLS);
             for (FinderConfig config : finders()) {
                 GifRepresentation representation = new GifRepresentation();
                 Maze.Finder finder = config.create(representation);
-                Maze.Grid grid = generator.generate(ROWS, COLS);
+                Maze.Grid grid = original.copy();
                 Maze.Point[] path = finder.findPath(grid);
                 representation.representation(name(generator, config), grid, path);
                 Gif.create2(representation, String.format("%s-%s.gif", genName(generator), config.name()),

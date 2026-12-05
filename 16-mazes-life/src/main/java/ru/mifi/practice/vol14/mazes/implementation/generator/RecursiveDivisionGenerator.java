@@ -1,12 +1,27 @@
 package ru.mifi.practice.vol14.mazes.implementation.generator;
 
 import ru.mifi.practice.vol14.mazes.Maze;
+import ru.mifi.practice.commons.Counter;
 
+import java.util.Objects;
+import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 //Recursive Division
 /** Генерация лабиринта рекурсивным делением пространства стенами с проходами. */
 public final class RecursiveDivisionGenerator implements Maze.Generator {
+    private final Random random;
+    private final Counter counter;
+
+    public RecursiveDivisionGenerator() {
+        this(ThreadLocalRandom.current(), Counter.create());
+    }
+
+    public RecursiveDivisionGenerator(Random random, Counter counter) {
+        this.random = Objects.requireNonNull(random);
+        this.counter = Objects.requireNonNull(counter);
+    }
+
 
     @Override
     public Maze.Grid generate(int rows, int cols) {
@@ -36,12 +51,13 @@ public final class RecursiveDivisionGenerator implements Maze.Generator {
         } else if (width == 2) {
             horizontal = true;
         } else {
-            horizontal = ThreadLocalRandom.current().nextBoolean();
+            horizontal = random.nextBoolean();
         }
         if (horizontal) {
-            int wallRow = rStart + ThreadLocalRandom.current().nextInt(1, height);
-            int passage = cStart + ThreadLocalRandom.current().nextInt(0, width);
+            int wallRow = rStart + random.nextInt(1, height);
+            int passage = cStart + random.nextInt(0, width);
             for (int c = cStart; c < cStart + width; c++) {
+                counter.increment();
                 if (c != passage) {
                     cells[wallRow - 1][c].down = true;
                     cells[wallRow][c].up = true;
@@ -50,9 +66,10 @@ public final class RecursiveDivisionGenerator implements Maze.Generator {
             carve(cells, rStart, cStart, wallRow - rStart, width);
             carve(cells, wallRow, cStart, rStart + height - wallRow, width);
         } else {
-            int wallCol = cStart + ThreadLocalRandom.current().nextInt(1, width);
-            int passage = rStart + ThreadLocalRandom.current().nextInt(0, height);
+            int wallCol = cStart + random.nextInt(1, width);
+            int passage = rStart + random.nextInt(0, height);
             for (int r = rStart; r < rStart + height; r++) {
+                counter.increment();
                 if (r != passage) {
                     cells[r][wallCol - 1].right = true;
                     cells[r][wallCol].left = true;

@@ -1,15 +1,30 @@
 package ru.mifi.practice.vol14.mazes.implementation.generator;
 
 import ru.mifi.practice.vol14.mazes.Maze;
+import ru.mifi.practice.commons.Counter;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
+import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 //Kruskal
 /** Генерация лабиринта алгоритмом Крускала через Union-Find (Disjoint Set). */
 public final class KruskalGenerator implements Maze.Generator {
+    private final Random random;
+    private final Counter counter;
+
+    public KruskalGenerator() {
+        this(ThreadLocalRandom.current(), Counter.create());
+    }
+
+    public KruskalGenerator(Random random, Counter counter) {
+        this.random = Objects.requireNonNull(random);
+        this.counter = Objects.requireNonNull(counter);
+    }
+
 
     @Override
     public Maze.Grid generate(int rows, int cols) {
@@ -31,8 +46,9 @@ public final class KruskalGenerator implements Maze.Generator {
                 }
             }
         }
-        Collections.shuffle(edges, ThreadLocalRandom.current());
+        Collections.shuffle(edges, random);
         for (Edge edge : edges) {
+            counter.increment();
             int from = index(cols, edge.fromRow(), edge.fromCol());
             int to = index(cols, edge.toRow(), edge.toCol());
             if (unionFind.find(from) != unionFind.find(to)) {

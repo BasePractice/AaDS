@@ -1,6 +1,7 @@
 package ru.mifi.practice.vol14.mazes.implementation.finder;
 
 import ru.mifi.practice.vol14.mazes.Maze;
+import ru.mifi.practice.commons.Counter;
 
 import java.awt.Color;
 import java.util.ArrayDeque;
@@ -8,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 import java.util.Map;
 
 //Bidirectional BFS
@@ -15,6 +17,7 @@ import java.util.Map;
 public final class BidirectionalBfsFinder implements Maze.Finder {
     private static final Color PATH_COLOR = Color.BLUE;
     private static final Color BACKWARD_COLOR = Color.MAGENTA;
+    private final Counter counter;
     private final Maze.Representation repr;
     private final Color pathColor;
     private final Color backwardColor;
@@ -32,9 +35,14 @@ public final class BidirectionalBfsFinder implements Maze.Finder {
     }
 
     public BidirectionalBfsFinder(Maze.Representation repr, Color pathColor, Color backwardColor) {
+        this(repr, pathColor, backwardColor, Counter.create());
+    }
+
+    public BidirectionalBfsFinder(Maze.Representation repr, Color pathColor, Color backwardColor, Counter counter) {
         this.repr = repr;
         this.pathColor = pathColor;
         this.backwardColor = backwardColor;
+        this.counter = Objects.requireNonNull(counter);
     }
 
     @Override
@@ -45,6 +53,10 @@ public final class BidirectionalBfsFinder implements Maze.Finder {
         int goalCol = cols - 1;
         Cell start = new Cell(0, 0);
         Cell goal = new Cell(goalRow, goalCol);
+        if (start.equals(goal)) {
+            counter.increment();
+            return new Maze.Point[]{new Maze.Point(0, 0)};
+        }
         Map<Cell, Cell> forwardFrom = new HashMap<>();
         forwardFrom.put(start, null);
         Deque<Cell> forwardQueue = new ArrayDeque<>();
@@ -76,6 +88,7 @@ public final class BidirectionalBfsFinder implements Maze.Finder {
         int size = queue.size();
         for (int i = 0; i < size; i++) {
             Cell current = queue.poll();
+            counter.increment();
             for (Direction direction : Direction.NEIGHBOURS) {
                 int nextRow = current.row() + direction.deltaRow();
                 int nextCol = current.col() + direction.deltaCol();
@@ -119,9 +132,7 @@ public final class BidirectionalBfsFinder implements Maze.Finder {
         for (int i = forward.size() - 1; i >= 0; i--) {
             path.add(forward.get(i));
         }
-        for (int i = backward.size() - 1; i >= 0; i--) {
-            path.add(backward.get(i));
-        }
+        path.addAll(backward);
         return path.toArray(new Maze.Point[0]);
     }
 

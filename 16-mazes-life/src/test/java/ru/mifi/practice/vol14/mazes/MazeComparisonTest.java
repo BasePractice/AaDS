@@ -29,7 +29,7 @@ final class MazeComparisonTest {
     }
 
     @Test
-    @DisplayName("На цикле DFS короче исследует, но находит более длинный путь")
+    @DisplayName("На цикле DFS обрабатывает меньше клеток, но находит более длинный путь")
     void comparesTheLectureCycle() {
         List<MazeComparison.Result> results = MazeComparison.search("cycle", MazeComparison.cyclicMaze());
         assertEquals(List.of(6, 4, 4, 4), results.stream().map(MazeComparison.Result::pathLength).toList());

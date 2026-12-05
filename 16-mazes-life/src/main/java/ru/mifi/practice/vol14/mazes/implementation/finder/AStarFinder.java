@@ -1,11 +1,13 @@
 package ru.mifi.practice.vol14.mazes.implementation.finder;
 
 import ru.mifi.practice.vol14.mazes.Maze;
+import ru.mifi.practice.commons.Counter;
 
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.PriorityQueue;
 import java.util.Queue;
 
@@ -13,6 +15,7 @@ import java.util.Queue;
 /** Поиск пути в лабиринте алгоритмом A* с эвристикой Manhattan distance. */
 public final class AStarFinder implements Maze.Finder {
     private static final Color PATH_COLOR = Color.BLUE;
+    private final Counter counter;
     private final Maze.Representation repr;
     private final Color pathColor;
 
@@ -25,8 +28,13 @@ public final class AStarFinder implements Maze.Finder {
     }
 
     public AStarFinder(Maze.Representation repr, Color pathColor) {
+        this(repr, pathColor, Counter.create());
+    }
+
+    public AStarFinder(Maze.Representation repr, Color pathColor, Counter counter) {
         this.repr = repr;
         this.pathColor = pathColor;
+        this.counter = Objects.requireNonNull(counter);
     }
 
     @Override
@@ -50,11 +58,12 @@ public final class AStarFinder implements Maze.Finder {
             Node current = openSet.poll();
             int row = current.row();
             int col = current.col();
-            if (row == rows - 1 && col == cols - 1) {
-                return reconstruct(fromRow, fromCol, rows, cols);
-            }
             if (closed[row][col]) {
                 continue;
+            }
+            counter.increment();
+            if (row == rows - 1 && col == cols - 1) {
+                return reconstruct(fromRow, fromCol, rows, cols);
             }
             closed[row][col] = true;
             for (Direction direction : Direction.NEIGHBOURS) {
@@ -108,7 +117,11 @@ public final class AStarFinder implements Maze.Finder {
     private record Node(int row, int col, int f) implements Comparable<Node> {
         @Override
         public int compareTo(Node other) {
-            return Integer.compare(this.f(), other.f());
+            int order = Integer.compare(f, other.f());
+            if (order == 0) {
+                order = Integer.compare(row, other.row());
+            }
+            return order == 0 ? Integer.compare(col, other.col()) : order;
         }
     }
 
