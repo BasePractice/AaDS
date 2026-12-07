@@ -14,6 +14,11 @@
 
     <dependencies>
         <dependency>
+            <groupId>ru.mifi.practice</groupId>
+            <artifactId>00-commons</artifactId>
+            <version>${revision}</version>
+        </dependency>
+        <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
         </dependency>
