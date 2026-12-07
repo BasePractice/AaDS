@@ -120,7 +120,7 @@ public final class Gossip {
         return nodes.get(id);
     }
 
-    enum Mode {
+    public enum Mode {
         PUSH, PUSH_PULL
     }
 
