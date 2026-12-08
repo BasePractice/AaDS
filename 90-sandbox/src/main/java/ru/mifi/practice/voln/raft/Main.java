@@ -144,7 +144,7 @@ public final class Main {
         line.append(String.format(Locale.ROOT, "такт %2d:", cluster.tick()));
         for (RaftNode.Default node : cluster.nodes()) {
             line.append(String.format(
-                Locale.ROOT, "  %s[%s t%d журнал=%s commit=%d]",
+                Locale.ROOT, "  %s[%9s t%d журнал=%20s commit=%d]",
                 node.id(), role(node.role()), node.term(), log(node.log()), node.commitIndex()
             ));
         }
