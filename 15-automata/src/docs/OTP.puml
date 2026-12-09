@@ -6,11 +6,11 @@ CheckSend --> Blocking: Запрещена
 CheckSend --> Waiting: Не возможна
 note right of CheckSend: Проверка времени последней отсылки\nПроверка количества отсылок\nПроверка количества ошибочных вводов кода
 Blocking: Блокировка
-Blocking -> Blocking: Не разблокирован
-Blocking -> CheckSend: Разблокирован
+Blocking --> Blocking: Не разблокирован
+Blocking --> CheckSend: Разблокирован
 note left of Blocking: Установка времени снятия автоматической блокировки\nЭкран блокировки
-Waiting -> Waiting: Отсылка невозможна
-Waiting -> CheckSend: Таймаут
+Waiting --> Waiting: Отсылка невозможна
+Waiting --> CheckSend: Таймаут
 Waiting: Ожидание
 note left of Waiting: Проверка времени ожидания\nЭкран ожидания\nСообщение ожидания
 Send: Отсылка кода
